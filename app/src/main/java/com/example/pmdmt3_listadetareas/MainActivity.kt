@@ -14,6 +14,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.pmdmt3_listadetareas.ui.theme.PMDMT3ListaDeTareasTheme
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.unit.sp
 
 data class Tarea(
     val id: Int,
@@ -105,7 +110,7 @@ fun ListaDeTareas() {
             Spacer(modifier = Modifier.height(16.dp))
 
             LazyColumn(
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
 
                 items(
@@ -114,7 +119,18 @@ fun ListaDeTareas() {
                 ) { tarea ->
 
                     Card(
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(
+                            containerColor = when (tarea.prioridad) {
+                                "Alta" -> Color(0xFFFDE8E8)
+                                "Media" -> Color(0xFFFFF1D6)
+                                "Baja" -> Color(0xFFDCFCE7)
+                                else -> Color.LightGray
+                            }
+                        ),
+                        elevation = CardDefaults.cardElevation(
+                            defaultElevation = 4.dp
+                        )
                     ) {
 
                         Row(
@@ -129,11 +145,23 @@ fun ListaDeTareas() {
                             ) {
                                 Text(
                                     text = tarea.titulo,
-                                    style = MaterialTheme.typography.titleMedium
+                                    fontSize = 18.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    fontFamily = FontFamily.SansSerif,
+                                    color = Color(0xFF243B63)
                                 )
 
                                 Text(
-                                    text = "Prioridad: ${tarea.prioridad}"
+                                    text = "Prioridad: ${tarea.prioridad}",
+                                    fontSize = 14.sp,
+                                    fontStyle = FontStyle.Italic,
+                                    fontFamily = FontFamily.Serif,
+                                    color = when (tarea.prioridad) {
+                                        "Alta" -> Color(0xFFB91C1C)
+                                        "Media" -> Color(0xFF92400E)
+                                        "Baja" -> Color(0xFF166534)
+                                        else -> Color.DarkGray
+                                    }
                                 )
                             }
 
@@ -142,7 +170,12 @@ fun ListaDeTareas() {
                                     tareas.remove(tarea)
                                 }
                             ) {
-                                Text("Eliminar")
+                                Text(
+                                    text = "Eliminar",
+                                    color = Color(0xFFB91C1C),
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 14.sp
+                                )
                             }
                         }
                     }
